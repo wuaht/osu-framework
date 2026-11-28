@@ -41,6 +41,7 @@ layout(std140, set = 4, binding = 0) uniform m_BackdropBlendParameters
 	mediump float g_Highlight;
 	mediump float g_Darkness;
 	mediump float g_Backlight;
+	lowp float g_TintMinLuma;
 };
 
 layout(location = 0) out vec4 o_Colour;
@@ -144,7 +145,7 @@ void main(void)
     // Liquid glass always receives the backdrop, regardless of how transparent its colour is.
     lowp float maskCutoff = g_Bevel > 0.0 && dstFromEdge > g_GlassStart ? -1.0 : g_MaskCutoff;
 
-    o_Colour = blendWithBackdrop(texel, backdrop, v_TexCoord, maskCutoff, g_BackdropOpacity, g_BackdropTintStrength, g_BackdropUnderlay, highlight);
+    o_Colour = blendWithBackdrop(texel, backdrop, v_TexCoord, maskCutoff, g_BackdropOpacity, g_BackdropTintStrength, g_TintMinLuma, g_BackdropUnderlay, highlight);
 }
 
 #endif

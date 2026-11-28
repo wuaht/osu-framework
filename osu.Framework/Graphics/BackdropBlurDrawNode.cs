@@ -243,6 +243,12 @@ namespace osu.Framework.Graphics
             }
         }
 
+        /// <summary>
+        /// The lowest content luma the tint divides by while <see cref="LiquidGlassParameters.NormaliseTint"/> is enabled,
+        /// which caps how much dark content colours are brightened (to 2x) while leaving bright ones unchanged.
+        /// </summary>
+        private const float normalised_tint_min_luma = 0.5f;
+
         protected override void DrawContents(IRenderer renderer)
         {
             if (!backdropPopulated || !backdropEnabled)
@@ -271,6 +277,7 @@ namespace osu.Framework.Graphics
                 Highlight = liquidGlass.Highlight,
                 Darkness = liquidGlass.Darkness,
                 Backlight = liquidGlass.Backlight,
+                TintMinLuma = liquidGlass.NormaliseTint ? normalised_tint_min_luma : 0,
             };
 
             renderer.BindTexture(SharedData.CurrentEffectBuffer.Texture, BackdropTextureUnit);
@@ -338,7 +345,8 @@ namespace osu.Framework.Graphics
             public UniformFloat Highlight;
             public UniformFloat Darkness;
             public UniformFloat Backlight;
-            private readonly UniformPadding12 pad2;
+            public UniformFloat TintMinLuma;
+            private readonly UniformPadding8 pad2;
         }
     }
 

@@ -30,6 +30,7 @@ layout(std140, set = 2, binding = 0) uniform m_BackdropBlendParameters
 	mediump float g_Highlight;
 	mediump float g_Darkness;
 	mediump float g_Backlight;
+	lowp float g_TintMinLuma;
 };
 
 layout(location = 0) out vec4 o_Colour;
@@ -84,7 +85,7 @@ void main(void)
         backdrop = texture(sampler2D(m_Texture1, m_Sampler1), v_TexCoord);
     }
 
-    o_Colour = blendWithBackdrop(texel, backdrop, v_TexCoord, g_MaskCutoff, g_BackdropOpacity, g_BackdropTintStrength, g_BackdropUnderlay, highlight);
+    o_Colour = blendWithBackdrop(texel, backdrop, v_TexCoord, g_MaskCutoff, g_BackdropOpacity, g_BackdropTintStrength, g_TintMinLuma, g_BackdropUnderlay, highlight);
 }
 
 #endif

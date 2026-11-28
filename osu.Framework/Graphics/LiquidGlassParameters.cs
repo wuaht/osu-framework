@@ -56,6 +56,12 @@ namespace osu.Framework.Graphics
         public float Backlight { get; init; }
 
         /// <summary>
+        /// Whether the backdrop tint (see <see cref="IBackdropBlurDrawable.BackdropTintStrength"/>) brightens dark content colours less,
+        /// such that dark colours stay deep instead of being lifted to the brightness of the backdrop and clipping.
+        /// </summary>
+        public bool NormaliseTint { get; init; }
+
+        /// <summary>
         /// Whether the effect is enabled.
         /// </summary>
         public bool Enabled => Thickness > 0;

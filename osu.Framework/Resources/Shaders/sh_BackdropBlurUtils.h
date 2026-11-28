@@ -53,9 +53,10 @@ void liquidGlass(highp vec2 heightGradient, highp float inside, highp float beve
 // Combines content with the blurred backdrop behind it.
 // texel: the content colour (straight alpha), without the draw colour applied.
 // backdrop: the blurred backdrop colour, as sampled from the effect buffer.
+// tintMinLuma: the lowest content luma the tint divides by, which limits how much dark content colours are brightened (0 for no limit).
 // backdropUnderlay: the colour behind the backdrop (premultiplied alpha), which shows through where the backdrop is transparent.
 // highlight: light added on top of the result (see liquidGlass()).
-lowp vec4 blendWithBackdrop(lowp vec4 texel, lowp vec4 backdrop, mediump vec2 texCoord, lowp float maskCutoff, lowp float backdropOpacity, lowp float backdropTintStrength, lowp vec4 backdropUnderlay, lowp vec3 highlight)
+lowp vec4 blendWithBackdrop(lowp vec4 texel, lowp vec4 backdrop, mediump vec2 texCoord, lowp float maskCutoff, lowp float backdropOpacity, lowp float backdropTintStrength, lowp float tintMinLuma, lowp vec4 backdropUnderlay, lowp vec3 highlight)
 {
     // Regions of the content which are too transparent (e.g. shadows) do not receive a backdrop.
     if (texel.a <= maskCutoff)
@@ -74,7 +75,7 @@ lowp vec4 blendWithBackdrop(lowp vec4 texel, lowp vec4 backdrop, mediump vec2 te
         const lowp vec3 luma = vec3(0.299, 0.587, 0.114);
 
         lowp vec3 backgroundColour = background.rgb / background.a;
-        lowp vec3 tintedColour = min(foreground.rgb * dot(backgroundColour, luma) / max(dot(foreground.rgb, luma), 0.001), vec3(1.0));
+        lowp vec3 tintedColour = min(foreground.rgb * dot(backgroundColour, luma) / max(dot(foreground.rgb, luma), max(tintMinLuma, 0.001)), vec3(1.0));
 
         background.rgb = mix(backgroundColour, tintedColour, backdropTintStrength) * background.a;
 
