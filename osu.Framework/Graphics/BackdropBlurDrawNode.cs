@@ -244,10 +244,10 @@ namespace osu.Framework.Graphics
         }
 
         /// <summary>
-        /// The lowest content luma the tint divides by while <see cref="LiquidGlassParameters.NormaliseTint"/> is enabled,
-        /// which caps how much dark content colours are brightened (to 2x) while leaving bright ones unchanged.
+        /// The lowest content luma the tint divides by while <see cref="LiquidGlassParameters.NormaliseTint"/> is enabled, relative to the brightest channel of the content colour.
+        /// Colours whose luma is above this ratio (e.g. yellow) are unaffected, while saturated dark ones (e.g. deep blue) are brightened less.
         /// </summary>
-        private const float normalised_tint_min_luma = 0.5f;
+        private const float normalised_tint_min_luma_ratio = 0.5f;
 
         protected override void DrawContents(IRenderer renderer)
         {
@@ -277,7 +277,7 @@ namespace osu.Framework.Graphics
                 Highlight = liquidGlass.Highlight,
                 Darkness = liquidGlass.Darkness,
                 Backlight = liquidGlass.Backlight,
-                TintMinLuma = liquidGlass.NormaliseTint ? normalised_tint_min_luma : 0,
+                TintMinLumaRatio = liquidGlass.NormaliseTint ? normalised_tint_min_luma_ratio : 0,
             };
 
             renderer.BindTexture(SharedData.CurrentEffectBuffer.Texture, BackdropTextureUnit);
@@ -345,7 +345,7 @@ namespace osu.Framework.Graphics
             public UniformFloat Highlight;
             public UniformFloat Darkness;
             public UniformFloat Backlight;
-            public UniformFloat TintMinLuma;
+            public UniformFloat TintMinLumaRatio;
             private readonly UniformPadding8 pad2;
         }
     }
